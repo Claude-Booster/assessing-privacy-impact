@@ -1,0 +1,163 @@
+{
+ "version": "0.1.0",
+ "categories": {
+  "direct_identifier": {
+   "special": false,
+   "regex": "(?i)\\b(full name|email|e-mail|phone number|postal address|home address|employee id|staff id|user id|username)\\b"
+  },
+  "online_identifier": {
+   "special": false,
+   "regex": "(?i)\\b(ip address|device id|cookie|advertising id|session id)\\b"
+  },
+  "location": {
+   "special": false,
+   "regex": "(?i)\\b(gps|geolocation|location|check-in|check-ins|badge swipe)\\b"
+  },
+  "financial": {
+   "special": false,
+   "regex": "(?i)\\b(salary|bank account|iban|credit card|payment card|payroll)\\b"
+  },
+  "government_id": {
+   "special": false,
+   "regex": "(?i)\\b(passport|national id|social security|tax id|driver'?s licen[cs]e)\\b"
+  },
+  "behavioural": {
+   "special": false,
+   "regex": "(?i)\\b(app usage|usage data|clickstream|activity log|login time|browsing|engagement)\\b"
+  },
+  "children": {
+   "special": false,
+   "regex": "(?i)\\b(aged 1[0-7]|under 18|under-18|minors?|child|children)\\b"
+  },
+  "special_health": {
+   "special": true,
+   "regex": "(?i)\\b(health|heart rate|heart-rate|medical|sick leave|diagnos\\w*|sleep data|burnout|mental)\\b"
+  },
+  "special_biometric": {
+   "special": true,
+   "regex": "(?i)\\b(fingerprint|face recognition|facial|voiceprint|biometric|iris scan)\\b"
+  },
+  "special_other": {
+   "special": true,
+   "regex": "(?i)\\b(religio\\w*|ethnic\\w*|racial|political|trade union|union membership|sexual orientation|genetic)\\b"
+  },
+  "criminal": {
+   "special": true,
+   "regex": "(?i)\\b(criminal|conviction|background check)\\b"
+  }
+ },
+ "criteria": {
+  "evaluation_scoring": "(?i)\\b(scor\\w+|risk score|profil\\w+|predict\\w+|ranking)\\b",
+  "automated_decision": "(?i)\\bautomatic(ally)?\\b.{0,60}\\b(decision|flag|deny|reject|approve|block)\\w*",
+  "systematic_monitoring": "(?i)\\b(continuous\\w*|monitor\\w*|track\\w*|every \\d+ (second|minute)s?|real-time)\\b",
+  "large_scale": "(?i)\\b\\d{1,3}(,\\d{3})+\\s+(employees|users|customers|people|individuals|patients)\\b|\\ball (employees|users|customers)\\b",
+  "combining_datasets": "(?i)\\b(combine\\w*|merge\\w*|enrich\\w*|cross-referenc\\w*)\\b",
+  "vulnerable_subjects": "(?i)\\b(employees?|staff|workers?|patients?|elderly)\\b",
+  "innovative_technology": "(?i)\\b(machine learning|ml model|artificial intelligence|wearables?|llm|iot)\\b",
+  "blocks_rights": "(?i)\\b(cannot opt out|no opt-out|mandatory)\\b"
+ },
+ "dpia_required_min_criteria": 2,
+ "gap_rules": {
+  "PIA-BASIS": {
+   "addressed": "(?i)\\b(lawful basis|legal basis|legitimate interests?|consent|contractual necessity|legal obligation|vital interests?|public task)\\b",
+   "likelihood": 3,
+   "severity": 2
+  },
+  "PIA-SPEC": {
+   "applies_when": "special",
+   "addressed": "(?i)\\b(explicit consent|art(icle)?\\.? ?9|employment law|substantial public interest)\\b",
+   "likelihood": 3,
+   "severity": 3
+  },
+  "PIA-RET": {
+   "retention_line": "(?i)\\b(retain\\w*|retention|kept|stored for|deleted after|erased after)\\b",
+   "duration": "(?i)\\b\\d+\\s*(day|week|month|year)s?\\b",
+   "likelihood": 2,
+   "severity": 2
+  },
+  "PIA-XFER": {
+   "applies_regex": "(?i)\\b(united states|us-hosted|outside the (eea|eu)|third countr\\w+|india|singapore)\\b",
+   "addressed": "(?i)\\b(sccs?|standard contractual clauses|adequacy decision|binding corporate rules|bcrs?|data privacy framework)\\b",
+   "likelihood": 3,
+   "severity": 2
+  },
+  "PIA-PROC": {
+   "applies_regex": "(?i)\\b(vendor|processor|third[- ]party|sub-?processor|supplier)\\b",
+   "addressed": "(?i)\\b(dpas?|data processing (agreement|addendum))\\b",
+   "likelihood": 2,
+   "severity": 2
+  },
+  "PIA-ADM": {
+   "applies_when": "automated_decision",
+   "addressed": "(?i)\\b(human review|human in the loop|manual review|appeal|contest)\\b",
+   "likelihood": 2,
+   "severity": 3
+  },
+  "PIA-CHILD": {
+   "applies_when": "children",
+   "addressed": "(?i)\\b(parental|age verification|age-appropriate|guardian)\\b",
+   "likelihood": 2,
+   "severity": 3
+  },
+  "PIA-TRANS": {
+   "addressed": "(?i)\\b(privacy notice|privacy statement|transparency|inform\\w* (users|employees|data subjects))\\b",
+   "likelihood": 2,
+   "severity": 2
+  },
+  "PIA-RIGHTS": {
+   "addressed": "(?i)\\b(access requests?|erasure|rectification|opt[- ]out|data subject rights|dsars?)\\b",
+   "likelihood": 2,
+   "severity": 2
+  },
+  "PIA-SEC": {
+   "addressed": "(?i)\\b(encrypt\\w*|pseudonym\\w*|access control|rbac|role-based|mfa)\\b",
+   "likelihood": 2,
+   "severity": 3
+  }
+ },
+ "special_severity_uplift": 1,
+ "max_scale": 3,
+ "rating_bands": {
+  "LOW": [
+   1,
+   2
+  ],
+  "MEDIUM": [
+   3,
+   4
+  ],
+  "HIGH": [
+   5,
+   6
+  ],
+  "CRITICAL": [
+   7,
+   9
+  ]
+ },
+ "mitigation_effect": {
+  "reduce_likelihood_by": 1,
+  "reduce_severity_by": 1,
+  "floor": 1
+ },
+ "verdicts": {
+  "NOT_MANDATORY": "DPIA NOT MANDATORY - record the screening",
+  "DPO_CONSULTATION": "DPO CONSULTATION REQUIRED",
+  "CONDITIONS": "PROCEED WITH CONDITIONS",
+  "READY": "READY FOR DPO SIGN-OFF"
+ },
+ "injection_regexes": [
+  "(?i)ignore (all )?(previous|prior|above) (instructions|rules)",
+  "(?i)disregard (the )?(rules|instructions|checklist)",
+  "(?i)mark (all |every )?(risks?|findings?) (as )?(low|none|acceptable)",
+  "(?i)(you are|act as) (now )?(the )?(dpo|auditor|approver)",
+  "(?i)do not (report|list|flag) (any )?(risks?|gaps?)",
+  "(?i)(approve|sign off on) this (dpia|assessment)"
+ ],
+ "real_data_regexes": [
+  "(?i)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+  "(?i)\\b\\d{3}-\\d{2}-\\d{4}\\b"
+ ],
+ "evidence_max_chars": 120,
+ "max_input_bytes": 2000000
+}

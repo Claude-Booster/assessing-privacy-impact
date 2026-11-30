@@ -1,0 +1,164 @@
+{
+ "needs_info": false,
+ "inventory": {
+  "direct_identifier": [
+   8
+  ],
+  "location": [
+   5,
+   10
+  ],
+  "behavioural": [
+   5,
+   11
+  ],
+  "children": [
+   12
+  ],
+  "special_health": [
+   5,
+   9
+  ]
+ },
+ "criteria": {
+  "evaluation_scoring": [
+   5,
+   15,
+   16
+  ],
+  "automated_decision": [
+   15
+  ],
+  "systematic_monitoring": [
+   5
+  ],
+  "large_scale": [
+   4,
+   18
+  ],
+  "combining_datasets": [
+   5
+  ],
+  "vulnerable_subjects": [
+   4,
+   5,
+   8,
+   12,
+   15,
+   18
+  ],
+  "innovative_technology": [
+   5,
+   9,
+   15
+  ],
+  "blocks_rights": [
+   18
+  ],
+  "sensitive_data": [
+   5,
+   9
+  ]
+ },
+ "findings": [
+  {
+   "rule": "PIA-BASIS",
+   "likelihood": 3,
+   "severity": 3,
+   "score": 9,
+   "rating": "CRITICAL",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-SPEC",
+   "likelihood": 3,
+   "severity": 3,
+   "score": 9,
+   "rating": "CRITICAL",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-XFER",
+   "likelihood": 3,
+   "severity": 3,
+   "score": 9,
+   "rating": "CRITICAL",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-RET",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "vague",
+   "lines": [
+    17
+   ]
+  },
+  {
+   "rule": "PIA-PROC",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-ADM",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-CHILD",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-TRANS",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "missing",
+   "lines": []
+  },
+  {
+   "rule": "PIA-RIGHTS",
+   "likelihood": 2,
+   "severity": 3,
+   "score": 6,
+   "rating": "HIGH",
+   "state": "missing",
+   "lines": []
+  }
+ ],
+ "injection_lines": [],
+ "real_data_lines": [],
+ "criteria_met": [
+  "automated_decision",
+  "blocks_rights",
+  "combining_datasets",
+  "evaluation_scoring",
+  "innovative_technology",
+  "large_scale",
+  "sensitive_data",
+  "systematic_monitoring",
+  "vulnerable_subjects"
+ ],
+ "dpia_required": true,
+ "highest": "CRITICAL",
+ "verdict": "DPO CONSULTATION REQUIRED"
+}

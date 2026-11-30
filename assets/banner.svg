@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Assessing Privacy Impact</title>
+  <desc id="d">Banner: a feature brief goes in, a scored DPIA draft with mitigations and a DPO gate comes out.</desc>
+  <rect width="1200" height="300" fill="#14213d"/>
+  <rect x="0" y="0" width="12" height="300" fill="#fca311"/>
+  <text x="60" y="110" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#f1f5f9">Assessing Privacy Impact</text>
+  <text x="60" y="160" font-family="Consolas, monospace" font-size="22" fill="#a8b8d8">data inventory, lawful basis, scored risks, mitigations</text>
+  <text x="60" y="200" font-family="Consolas, monospace" font-size="22" fill="#a8b8d8">read-only, evidence-cited, DPO signs off</text>
+  <text x="60" y="262" font-family="Consolas, monospace" font-size="18" fill="#fca311">#privacy  #agent-skills  #secure-by-default  #reasoning</text>
+  <g transform="translate(860 50)" fill="none" stroke="#fca311" stroke-width="3">
+    <path d="M150 0 L290 40 V110 C290 160 230 195 150 210 C70 195 10 160 10 110 V40 Z"/>
+    <rect x="105" y="85" width="90" height="70" fill="#fca311" stroke="none"/>
+    <path d="M120 85 V65 C120 40 180 40 180 65 V85"/>
+  </g>
+</svg>

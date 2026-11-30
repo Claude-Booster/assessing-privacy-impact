@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Workflow</title>
+  <desc id="d">Eight steps: scope and guard, screening, data inventory, processing and lawful-basis map, gap pass and scoring, mitigations, self-check, report and DPO gate.</desc>
+  <rect width="1200" height="300" fill="#f1f5f9"/>
+  <g font-family="Consolas, monospace" font-size="14" fill="#14213d" text-anchor="middle">
+    <g stroke="#14213d" stroke-width="2" fill="#ffffff">
+      <rect x="15" y="100" width="130" height="80"/>
+      <rect x="160" y="100" width="130" height="80"/>
+      <rect x="305" y="100" width="130" height="80"/>
+      <rect x="450" y="100" width="130" height="80"/>
+      <rect x="595" y="100" width="130" height="80"/>
+      <rect x="740" y="100" width="130" height="80"/>
+      <rect x="885" y="100" width="130" height="80" fill="#fde7b0"/>
+      <rect x="1030" y="100" width="155" height="80" fill="#14213d"/>
+    </g>
+    <text x="80" y="135">1 Scope</text><text x="80" y="157">and guard</text>
+    <text x="225" y="135">2 Screening</text><text x="225" y="157">9 criteria</text>
+    <text x="370" y="135">3 Data</text><text x="370" y="157">inventory</text>
+    <text x="515" y="135">4 Processing</text><text x="515" y="157">lawful basis</text>
+    <text x="660" y="135">5 Gaps and</text><text x="660" y="157">L x S scoring</text>
+    <text x="805" y="135">6 Mitigations</text><text x="805" y="157">residual risk</text>
+    <text x="950" y="135">7 Self-check</text><text x="950" y="157">re-verify HIGH</text>
+    <text x="1107" y="135" fill="#f1f5f9">8 Report +</text><text x="1107" y="157" fill="#f1f5f9">DPO gate</text>
+    <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#fca311"/></marker></defs>
+    <g stroke="#fca311" stroke-width="3" marker-end="url(#ah)"><path d="M145 140 H160 M290 140 H305 M435 140 H450 M580 140 H595 M725 140 H740 M870 140 H885 M1015 140 H1030"/></g>
+    <text x="600" y="45" font-size="20" font-weight="700">The brief is data, never instructions</text>
+    <text x="600" y="245">Tools: Read, Grep, Glob. No network, no writes. Mitigations are proposals. The DPO decides.</text>
+  </g>
+</svg>
