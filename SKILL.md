@@ -1,18 +1,16 @@
 ---
 name: assessing-privacy-impact
-description: >-
-  Guides a Data Protection Impact Assessment for a feature or system by cataloging personal data, mapping processing and lawful basis, scoring risks, and recommending mitigations. Use when the user is launching a feature that processes personal data or needs a DPIA.
+description: Guides a Data Protection Impact Assessment for a feature or system by cataloging personal data, mapping processing and lawful basis, scoring risks, and recommending mitigations. Use when the user is launching a feature that processes personal data or needs a DPIA.
 license: MIT
-allowed-tools: [Read, Grep, Glob]
+allowed-tools: Read, Grep, Glob
 metadata:
   version: 0.1.0
   category: Privacy / Data Governance
   maturity: beta
   owner: ACME
   deployment: Local-first
-  tags: [privacy, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+  tags: "privacy, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Assessing Privacy Impact

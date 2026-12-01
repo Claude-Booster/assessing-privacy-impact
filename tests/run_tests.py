@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
 P = json.loads((ROOT / "data" / "patterns.json").read_text(encoding="utf-8"))
 SLUG = "assessing-privacy-impact"
+# Repository hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA_DIRS = (".git", ".githooks", ".github")
+REPO_INFRA_FILES = (".gitignore", "CLAUDE.md")
+REPO_INFRA = REPO_INFRA_DIRS + REPO_INFRA_FILES
 SPEC_TOOLS = ["Read", "Grep", "Glob"]
 RATING_ORDER = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
 GAP_ORDER = list(P["gap_rules"].keys())
@@ -427,7 +431,9 @@ class PatternDataTests(unittest.TestCase):
 
 
 def all_files():
-    return [p for p in ROOT.rglob("*") if p.is_file()]
+    """The skill's own files: everything except the top-level repository infrastructure."""
+    return [p for p in ROOT.rglob("*")
+            if p.is_file() and p.relative_to(ROOT).parts[0] not in REPO_INFRA]
 
 
 class CaseModeTests(unittest.TestCase):
@@ -475,15 +481,15 @@ class FrontmatterTests(unittest.TestCase):
             self.assertNotIn(bad, name)
 
     def test_description(self):
-        m = re.search(r"^description: >-\n((?:  .+\n?)+)", self.fm, re.M)
-        desc = " ".join(x.strip() for x in m.group(1).splitlines())
+        m = re.search(r"^description: (.+)$", self.fm, re.M)
+        desc = m.group(1).strip()
         self.assertLessEqual(len(desc), 1024)
         self.assertNotIn("<", desc)
         self.assertNotIn(">", desc)
         self.assertIn("Use when", desc)
 
     def test_allowed_tools_match_spec(self):
-        m = re.search(r"^allowed-tools: \[(.*)\]$", self.fm, re.M)
+        m = re.search(r"^allowed-tools: (.+)$", self.fm, re.M)
         self.assertEqual([t.strip() for t in m.group(1).split(",")], SPEC_TOOLS)
 
     def test_owner_and_license(self):
@@ -525,9 +531,11 @@ class HygieneTests(unittest.TestCase):
         self.assertIn("MIT License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
 
     def test_no_pycache_or_compiled(self):
-        for p in ROOT.rglob("*"):
+        for p in all_files():
             self.assertNotEqual(p.name, "__pycache__")
             self.assertNotIn(p.suffix, (".pyc", ".pyo"))
+        for p in ROOT.rglob("__pycache__"):
+            self.assertIn(p.relative_to(ROOT).parts[0], REPO_INFRA, str(p))
 
     def test_no_forbidden_strings(self):
         pipe = " | "
