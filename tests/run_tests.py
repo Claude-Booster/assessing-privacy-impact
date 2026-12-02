@@ -525,7 +525,10 @@ class HygieneTests(unittest.TestCase):
             self.assertTrue((ROOT / rel).is_file(), rel)
 
     def test_gitattributes(self):
-        self.assertEqual((ROOT / ".gitattributes").read_text().strip(), "* text=auto eol=lf")
+        lines = [x for x in (ROOT / ".gitattributes").read_text().splitlines() if x.strip()]
+        self.assertEqual(lines[0], "* text=auto eol=lf")
+        for x in lines[1:]:
+            self.assertRegex(x, r"^(\.githooks/|\.github/|\.gitignore|CLAUDE\.md) export-ignore$")
 
     def test_license_file_is_mit(self):
         self.assertIn("MIT License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
