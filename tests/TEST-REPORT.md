@@ -20,6 +20,6 @@ Result: Ran 73 tests, OK, 0 failures, 0 errors.
 | EvalTests | 3 | schema (7 scenarios), listed files exist, required scenarios |
 | WorkedExampleTests | 8 | checklist assertions over the worked example against the golden output |
 
-SkillSpector static scan (full folder, no --llm, no baseline): findings 0, risk 0 SAFE, completeness complete. Early runs flagged injection-phrase text in test samples and eval.json (HIGH, P1/YR4/AE6); fixed by paraphrasing, not by baselining. LLM stage not run (coordinator).
+SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification. Early runs flagged injection-phrase text in test samples and eval.json (HIGH, P1/YR4/AE6); fixed by paraphrasing, not by baselining.
 
 Not scriptable: the reasoning steps (derived-data inference, purpose and minimisation judgement, mitigation choice). These are covered by golden fixtures, the worked example, and the checklist tests only.
